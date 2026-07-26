@@ -5,7 +5,9 @@ import os
 from models.explain import explain_anomaly_features
 
 class AnomalyDetector:
-    def __init__(self, model_dir="models"):
+    def __init__(self, model_dir=None):
+        if model_dir is None:
+            model_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models")
         # Load scaler and Isolation Forest model (the best model based on F1 evaluation)
         self.scaler = joblib.load(os.path.join(model_dir, "scaler.pkl"))
         self.model = joblib.load(os.path.join(model_dir, "iforest_model.pkl"))

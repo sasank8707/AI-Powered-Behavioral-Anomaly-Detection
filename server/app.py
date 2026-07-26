@@ -17,7 +17,9 @@ CORS(app)
 detector = AnomalyDetector()
 
 # Load engineered dataset to feed historical logs for metrics dashboard
-df_metrics = pd.read_csv("data/server_metrics.csv")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+df_metrics = pd.read_csv(os.path.join(BASE_DIR, "..", "data", "server_metrics.csv"))
+
 
 @app.route("/api/predict", methods=["POST"])
 def predict():
