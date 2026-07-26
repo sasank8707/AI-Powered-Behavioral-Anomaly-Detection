@@ -1,10 +1,14 @@
+import sys
+import os
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
 from flask import Flask, request, jsonify
 from flask_cors import CORS
+
 import pandas as pd
 import numpy as np
-import os
-import random
 from models.detect import AnomalyDetector
+
 
 app = Flask(__name__)
 CORS(app)
