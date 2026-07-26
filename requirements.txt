@@ -1,0 +1,9 @@
+scikit-learn
+pandas
+matplotlib
+seaborn
+Flask
+flask-cors
+python-pptx
+fpdf2
+joblib
