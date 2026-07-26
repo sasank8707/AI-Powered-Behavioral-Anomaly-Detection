@@ -41,7 +41,7 @@ python server/app.py
 ```
 
 ### 5. Open Web Dashboard
-Deploy the dashboard directory locally or open `dashboard/index.html` directly in any web browser.
+Deploy the dashboard directory locally or open `https://ai-powered-behavioral-anomaly-detec-lake.vercel.app/` directly in any web browser.
 
 
 ## Performance Results
