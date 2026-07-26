@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Behavioral Anomaly Detection System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">▲</div>
+                <h2>AegisML</h2>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" id="menu-overview">
+                    <span class="icon">☷</span> Overview
+                </a>
+                <a href="#" class="menu-item" id="menu-detect">
+                    <span class="icon">🔍</span> Real-Time Test
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Telemetry Node Active</p>
+                <div class="status-indicator online"></div>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>Server Behavioral Anomaly Detection</h1>
+                    <p class="subtitle">Real-time log-based behavior analysis using Isolation Forest.</p>
+                </div>
+                <div class="system-time" id="live-time">---</div>
+            </header>
+
+            <!-- Overview Section -->
+            <section class="dashboard-section" id="section-overview">
+                <!-- Status Cards Row -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3>Records Scanned</h3>
+                        <p class="value" id="stat-scanned">---</p>
+                        <span class="trend">Live feeding</span>
+                    </div>
+                    <div class="metric-card alert">
+                        <h3>Anomalies Identified</h3>
+                        <p class="value text-warning" id="stat-anomalies">---</p>
+                        <span class="trend" id="stat-anomaly-rate">---</span>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Monitored Clusters</h3>
+                        <p class="value">5 Nodes</p>
+                        <span class="trend">srv-01 through srv-05</span>
+                    </div>
+                </div>
+
+                <!-- Cluster Health Grid -->
+                <h2 class="grid-title">Server Clusters Telemetry</h2>
+                <div class="servers-grid" id="servers-container">
+                    <!-- Loaded dynamically via app.js -->
+                </div>
+
+                <!-- Two Column Layout: Metrics and Activity -->
+                <div class="dashboard-columns">
+                    <div class="content-card col-left">
+                        <h3>Anomaly Incidence Trend</h3>
+                        <div class="chart-container">
+                            <div class="bar-chart" id="trend-chart">
+                                <!-- Bars rendered dynamically via JS -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-card col-right">
+                        <h3>Active Incident Alerts</h3>
+                        <div class="alert-feed" id="alerts-container">
+                            <!-- Incident alerts generated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Predict/Test Section -->
+            <section class="dashboard-section hidden" id="section-detect">
+                <div class="content-card full-width">
+                    <h2>On-Demand Feature Predictor</h2>
+                    <p class="subtitle">Submit custom feature values to run instance validation against the trained Isolation Forest.</p>
+                    
+                    <form class="predict-form" id="predict-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="f-cpu">CPU Utilization (%)</label>
+                                <input type="number" id="f-cpu" value="25" min="0" max="100" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="f-mem">Memory Utilization (%)</label>
+                                <input type="number" id="f-mem" value="45" min="0" max="100" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="f-disk-r">Disk IO Read (MB/s)</label>
+                                <input type="number" id="f-disk-r" value="12" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="f-disk-w">Disk IO Write (MB/s)</label>
+                                <input type="number" id="f-disk-w" value="15" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="f-net-in">Network Traffic In (KB/s)</label>
+                                <input type="number" id="f-net-in" value="210" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="f-net-out">Network Traffic Out (KB/s)</label>
+                                <input type="number" id="f-net-out" value="315" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="f-conn">Active Connections</label>
+                                <input type="number" id="f-conn" value="52" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="f-req">Request Rate (req/s)</label>
+                                <input type="number" id="f-req" value="105" min="0" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-submit">Submit Telemetry Instance</button>
+                    </form>
+
+                    <!-- Prediction Result Popup Panel -->
+                    <div class="result-panel hidden" id="result-panel">
+                        <div class="result-header">
+                            <h3 id="result-status-title">Normal State</h3>
+                            <span class="badge" id="result-badge">Score: 0.0</span>
+                        </div>
+                        <div class="result-body">
+                            <p id="result-summary">System behaviour matches normal historical execution bounds.</p>
+                            <div id="explanation-container" class="hidden">
+                                <h4>Detected Outlier Deviations:</h4>
+                                <ul class="deviations-list" id="deviations-list">
+                                    <!-- Rendered dynamically -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>
