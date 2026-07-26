@@ -119,12 +119,13 @@ async function fetchDashboardMetrics() {
         trendChart.innerHTML = '';
         data.recent_anomaly_trend.forEach(point => {
             const maxVal = Math.max(...data.recent_anomaly_trend.map(p => p.anomalies), 1);
-            const heightPercent = (point.anomalies / maxVal) * 100;
-            const barClass = point.anomalies > 15 ? 'chart-bar anomaly' : 'chart-bar';
+            // Ensure at least 15% height for visibility of non-zero points, otherwise scale
+            const heightPercent = point.anomalies > 0 ? Math.max(15, (point.anomalies / maxVal) * 100) : 5;
+            const barClass = point.anomalies > 0 ? 'chart-bar anomaly' : 'chart-bar';
             
             const barHtml = `
                 <div class="chart-bar-wrapper">
-                    <div class="${barClass}" style="height: ${Math.max(5, heightPercent)}%"></div>
+                    <div class="${barClass}" style="height: ${heightPercent}%"></div>
                     <span class="bar-label">${point.time}</span>
                 </div>
             `;
